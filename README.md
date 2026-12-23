@@ -17,3 +17,18 @@ La primera vez, abre Chifa en la PC principal para crear el administrador.
 ## Actualizar
 
 Descarga e instala la versión nueva encima de la anterior. Los datos se conservan.
+
+## Respaldos
+
+La PC principal guarda una copia de las ventas cada noche a las 11:30 p. m., o al prenderla si estaba apagada. Conserva las últimas 30 en
+`C:\ProgramData\Chifa\respaldos`. El instalador permite elegir una segunda copia en un USB u otro disco.
+
+Si algo falla, el motivo queda en `C:\ProgramData\Chifa\registros\respaldo-error.txt`. Revisa de vez en cuando que haya copias recientes.
+
+Para recuperar una copia, abre PowerShell **como administrador** y cambia la ruta del final. Reemplaza todos los datos actuales:
+
+    powershell -ExecutionPolicy Bypass -File "C:\Program Files\Chifa\servidor\servidor.ps1" -Accion restaurar -Archivo "E:\Chifa-respaldos\diario-20270101-233000.dump"
+
+## Seguridad
+
+Usa Chifa en un wifi solo para el negocio, con buena clave. Los clientes deben usar otra red, porque los datos viajan sin cifrar.
